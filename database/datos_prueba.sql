@@ -18,20 +18,20 @@ INSERT INTO Usuario (cif, nombre, email, password_hash, rol) VALUES
     -- Talleres Mecánicos Norte
     ('B41100001', 'Isabel Vega Marín',     'isabel.vega@talleresnorte.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'admin'),
     ('B41100001', 'Carlos Ruiz Ortega',    'carlos.ruiz@talleresnorte.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100001', 'Laura Gómez Pérez',     'laura.gomez@talleresnorte.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'cliente'),
+    ('B41100001', 'Laura Gómez Pérez',     'laura.gomez@talleresnorte.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
     -- Distribuciones Levante
     ('B41100002', 'Raúl Benítez Soto',     'raul.benitez@distlevante.example',      '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'admin'),
     ('B41100002', 'Miguel Torres Vidal',   'miguel.torres@distlevante.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100002', 'Ana Sánchez Mora',      'ana.sanchez@distlevante.example',       '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'cliente'),
+    ('B41100002', 'Ana Sánchez Mora',      'ana.sanchez@distlevante.example',       '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
     -- Clínica Dental Sonrisa
     ('B41100003', 'Javier Molina Cano',    'javier.molina@clinicasonrisa.example',  '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100003', 'Elena Navarro Gil',     'elena.navarro@clinicasonrisa.example',  '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'cliente'),
+    ('B41100003', 'Elena Navarro Gil',     'elena.navarro@clinicasonrisa.example',  '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
     -- Hostelería Plaza Mayor
     ('A41100004', 'Sofía Delgado Reyes',   'sofia.delgado@plazamayor.example',      '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('A41100004', 'Pablo Ramos Ibáñez',    'pablo.ramos@plazamayor.example',        '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'cliente'),
+    ('A41100004', 'Pablo Ramos Ibáñez',    'pablo.ramos@plazamayor.example',        '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
     -- Academia Futuro Formación
     ('B41100005', 'David Herrera Luna',    'david.herrera@academiafuturo.example',  '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100005', 'Marta Castillo Rubio',  'marta.castillo@academiafuturo.example', '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'cliente');
+    ('B41100005', 'Marta Castillo Rubio',  'marta.castillo@academiafuturo.example', '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador');
 
 -- ---------------------------------------------------------------------
 -- TIPO_INCIDENCIA
@@ -50,23 +50,25 @@ INSERT INTO Tipo_Incidencia (cif, nombre) VALUES
 
 -- ---------------------------------------------------------------------
 -- INCIDENCIA
---   creador: siempre un usuario con rol 'cliente' de la misma empresa
+--   creador: siempre un usuario con rol 'trabajador' de la misma empresa
 --   tecnico: usuario con rol 'tecnico' de la misma empresa, o NULL si
 --            la incidencia aún no está asignada
 -- ---------------------------------------------------------------------
-INSERT INTO Incidencia (cif_empresa, creador, tecnico, tipo, descripcion, estado, fecha_creacion, prioridad) VALUES
+INSERT INTO Incidencia (cif_empresa, creador, tecnico, tipo, titulo, descripcion, estado, fecha_creacion, prioridad) VALUES
     -- Talleres Mecánicos Norte
     ('B41100001',
      (SELECT id FROM Usuario WHERE email = 'laura.gomez@talleresnorte.example'),
      (SELECT id FROM Usuario WHERE email = 'carlos.ruiz@talleresnorte.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100001' AND nombre = 'Avería de equipo'),
+     'Elevador del taller 2 averiado',
      'El elevador del taller 2 no sube con carga y hace un ruido metálico.',
-     'en_progreso', '2026-11-02 09:15:00', 'alta'),
+     'en_proceso', '2026-11-02 09:15:00', 'alta'),
 
     ('B41100001',
      (SELECT id FROM Usuario WHERE email = 'laura.gomez@talleresnorte.example'),
      (SELECT id FROM Usuario WHERE email = 'carlos.ruiz@talleresnorte.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100001' AND nombre = 'Solicitud de material'),
+     'Falta material de seguridad',
      'Faltan guantes de nitrilo y mascarillas en el almacén de seguridad.',
      'resuelta', '2026-10-20 08:40:00', 'baja'),
 
@@ -74,43 +76,49 @@ INSERT INTO Incidencia (cif_empresa, creador, tecnico, tipo, descripcion, estado
      (SELECT id FROM Usuario WHERE email = 'laura.gomez@talleresnorte.example'),
      NULL,
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100001' AND nombre = 'Avería de equipo'),
+     'Ordenador de recepción se reinicia',
      'El ordenador de recepción se reinicia solo varias veces al día.',
-     'abierta', '2026-11-17 11:05:00', 'media'),
+     'pendiente', '2026-11-17 11:05:00', 'media'),
 
     -- Distribuciones Levante
     ('B41100002',
      (SELECT id FROM Usuario WHERE email = 'ana.sanchez@distlevante.example'),
      (SELECT id FROM Usuario WHERE email = 'miguel.torres@distlevante.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100002' AND nombre = 'Fallo de software'),
+     'No se pueden guardar pedidos',
      'El sistema de albaranes no deja guardar pedidos nuevos desde esta mañana.',
-     'en_progreso', '2026-11-10 10:30:00', 'critica'),
+     'en_proceso', '2026-11-10 10:30:00', 'critica'),
 
     ('B41100002',
      (SELECT id FROM Usuario WHERE email = 'ana.sanchez@distlevante.example'),
      (SELECT id FROM Usuario WHERE email = 'miguel.torres@distlevante.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100002' AND nombre = 'Problema de red'),
+     'Sin wifi en el almacén B',
      'Sin conexión wifi en el almacén B, los lectores de códigos no sincronizan.',
-     'cerrada', '2026-09-28 16:20:00', 'alta'),
+     'resuelta', '2026-09-28 16:20:00', 'alta'),
 
     ('B41100002',
      (SELECT id FROM Usuario WHERE email = 'ana.sanchez@distlevante.example'),
      NULL,
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100002' AND nombre = 'Fallo de software'),
+     'App de rutas muestra datos antiguos',
      'La aplicación de rutas muestra las entregas de ayer en lugar de las de hoy.',
-     'abierta', '2026-11-18 09:00:00', 'baja'),
+     'pendiente', '2026-11-18 09:00:00', 'baja'),
 
     -- Clínica Dental Sonrisa
     ('B41100003',
      (SELECT id FROM Usuario WHERE email = 'elena.navarro@clinicasonrisa.example'),
      (SELECT id FROM Usuario WHERE email = 'javier.molina@clinicasonrisa.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100003' AND nombre = 'Equipo médico'),
+     'Lámpara de fotocurado no enciende',
      'La lámpara de fotocurado del gabinete 1 no enciende.',
-     'en_progreso', '2026-11-12 12:45:00', 'alta'),
+     'en_proceso', '2026-11-12 12:45:00', 'alta'),
 
     ('B41100003',
      (SELECT id FROM Usuario WHERE email = 'elena.navarro@clinicasonrisa.example'),
      (SELECT id FROM Usuario WHERE email = 'javier.molina@clinicasonrisa.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100003' AND nombre = 'Acceso y permisos'),
+     'Sin acceso al historial de pacientes',
      'No puedo abrir el historial de pacientes desde el puesto de recepción.',
      'resuelta', '2026-11-05 15:10:00', 'media'),
 
@@ -119,21 +127,24 @@ INSERT INTO Incidencia (cif_empresa, creador, tecnico, tipo, descripcion, estado
      (SELECT id FROM Usuario WHERE email = 'pablo.ramos@plazamayor.example'),
      (SELECT id FROM Usuario WHERE email = 'sofia.delgado@plazamayor.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'A41100004' AND nombre = 'Impresora y TPV'),
+     'TPV de la terraza no imprime',
      'El TPV de la terraza no imprime los tickets de cobro.',
-     'en_progreso', '2026-11-14 19:25:00', 'alta'),
+     'en_proceso', '2026-11-14 19:25:00', 'alta'),
 
     ('A41100004',
      (SELECT id FROM Usuario WHERE email = 'pablo.ramos@plazamayor.example'),
      NULL,
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'A41100004' AND nombre = 'Mantenimiento'),
+     'Zumbido en la campana extractora',
      'La campana extractora de la cocina hace un zumbido constante.',
-     'abierta', '2026-11-16 08:10:00', 'media'),
+     'pendiente', '2026-11-16 08:10:00', 'media'),
 
     -- Academia Futuro Formación
     ('B41100005',
      (SELECT id FROM Usuario WHERE email = 'marta.castillo@academiafuturo.example'),
      (SELECT id FROM Usuario WHERE email = 'david.herrera@academiafuturo.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100005' AND nombre = 'Aula y proyector'),
+     'Proyector del aula 3 con tono amarillo',
      'El proyector del aula 3 muestra la imagen con un tono amarillento.',
      'resuelta', '2026-10-30 09:50:00', 'media'),
 
@@ -141,8 +152,9 @@ INSERT INTO Incidencia (cif_empresa, creador, tecnico, tipo, descripcion, estado
      (SELECT id FROM Usuario WHERE email = 'marta.castillo@academiafuturo.example'),
      (SELECT id FROM Usuario WHERE email = 'david.herrera@academiafuturo.example'),
      (SELECT id FROM Tipo_Incidencia WHERE cif = 'B41100005' AND nombre = 'Cuenta de usuario'),
+     'Alta de cuenta para nuevo profesor',
      'Alta de cuenta de correo y plataforma para un profesor que se incorpora.',
-     'cerrada', '2026-10-05 13:00:00', 'baja');
+     'resuelta', '2026-10-05 13:00:00', 'baja');
 
 -- ---------------------------------------------------------------------
 -- COMENTARIO 
