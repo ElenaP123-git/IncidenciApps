@@ -1,16 +1,14 @@
 {
-  "_id": "9952abf0-56a7-4ac1-b4a2-8c1c51e251ff",
-  "name": "local",
-  "default": true,
-  "global": false,
-  "local": false,
-  "sortNum": 10000,
-  "created": "2026-12-03T19:09:52.000Z",
-  "modified": "2026-12-03T19:09:52.000Z",
-  "data": [
-    {
-      "name": "baseUrl",
-      "value": "http://localhost:3000"
-    }
-  ]
+    "clientName": "Thunder Client",
+    "environmentName": "pruebaslocal",
+    "environmentId": "c50531ac-e1b7-4525-a16a-8c95d64bb686",
+    "dateExported": "2026-12-03T21:34:41.616Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "baseurl",
+            "value": "http://localhost:3000"
+        }
+    ],
+    "ref": "8f-XVD8Tv7zq7M-1WuARGWEXEHCi2EVNj2NL5Fu0WxFb1L26hFKKd73ayIkp4BaC"
 }
