@@ -1,0 +1,16 @@
+{
+  "_id": "9952abf0-56a7-4ac1-b4a2-8c1c51e251ff",
+  "name": "local",
+  "default": true,
+  "global": false,
+  "local": false,
+  "sortNum": 10000,
+  "created": "2026-12-03T19:09:52.000Z",
+  "modified": "2026-12-03T19:09:52.000Z",
+  "data": [
+    {
+      "name": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
