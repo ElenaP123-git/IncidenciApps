@@ -2,7 +2,7 @@
 
 API REST de IncidenciApps, hecha con Node.js, Express y PostgreSQL.
 
-> Versión inicial: solo incluye la base del proyecto. Las rutas de cada entidad se irán añadiendo.
+> Sprint 2: el CRUD de incidencias (entidad principal) está programado. El resto de entidades llegan en los siguientes sprints.
 
 ## Requisitos
 
@@ -101,8 +101,13 @@ const { rows } = await pool.query('SELECT * FROM incidencia WHERE id = $1', [id]
 | Método | Ruta | Descripción | Respuesta |
 |---|---|---|---|
 | GET | `/api/estado` | Comprueba que la API está en marcha | `200` `{ "ok": true }` |
+| GET | `/api/incidencias?cif_empresa=...` | Lista las incidencias de una empresa | `200` + lista, `400` |
+| GET | `/api/incidencias/:id` | Detalle de una incidencia | `200`, `400`, `404` |
+| POST | `/api/incidencias` | Crea una incidencia | `201`, `400` |
+| PUT | `/api/incidencias/:id` | Modifica una incidencia | `200`, `400`, `404` |
+| DELETE | `/api/incidencias/:id` | Elimina una incidencia | `200`, `404` |
 
-El diseño completo de las rutas está en `docs/api.md`.
+El diseño completo de las rutas, los cuerpos de ejemplo y las reglas de negocio de cada una están en `docs/api.md`.
 
 ## Gestión de errores
 
@@ -128,9 +133,34 @@ throw new ErrorApi(400, 'Faltan datos obligatorios');
 
 El manejador de errores de `app.js` lo convierte en la respuesta HTTP con el código indicado. Los errores inesperados se muestran solo en la terminal del servidor, y el cliente recibe un mensaje genérico.
 
+## Base de datos de pruebas
+
+Con el esquema (`database/modelodb`) ya creado, carga los datos de ejemplo así:
+
+```bash
+psql -U <usuario> -d incidenciapps -f ../database/datos_prueba.sql
+```
+
+Si ya tenías la base de datos del Sprint 1, ejecuta antes `database/migracion_sprint2.sql` (añade la columna `titulo` y unifica estados y roles).
+
+Para volver a dejar los datos de prueba como al principio (borra todo y los vuelve a insertar):
+
+```bash
+npm run reset-db
+```
+
+## Pruebas con Thunder Client
+
+La colección y el entorno están en `docs/pruebas/`. Para usarlos:
+
+1. Arranca la API (`npm run dev`) y ejecuta `npm run reset-db`.
+2. En Thunder Client: *Collections*, menú de las tres rayas, *Import* y elige `incidenciapps_collection.json`; en *Env* importa `incidenciapps_env_local.json` y márcalo como activo.
+3. Pulsa *Run All* en la colección. Hay que repetir `npm run reset-db` antes de cada ejecución, porque las pruebas modifican y borran datos.
+
 ## Scripts
 
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Arranca la API y la reinicia al guardar cambios |
 | `npm start` | Arranca la API |
+| `npm run reset-db` | Restaura los datos de prueba |
