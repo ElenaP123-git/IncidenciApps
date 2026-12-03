@@ -12,7 +12,7 @@ app.get('/api/estado', (req, res) => {
 });
 
 // Aquí irán las rutas de cada entidad:
-// app.use('/api/incidencias', require('./routes/incidencias.routes'));
+app.use('/api/incidencias', require('./routes/incidencias.routes'));
 
 // 404 para rutas que no existen
 app.use((req, res) => {
