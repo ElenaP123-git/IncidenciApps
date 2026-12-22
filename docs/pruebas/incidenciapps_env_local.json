@@ -1,0 +1,14 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "pruebaslocal",
+    "environmentId": "c50531ac-e1b7-4525-a16a-8c95d64bb686",
+    "dateExported": "2026-12-03T21:34:41.616Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "baseurl",
+            "value": "http://localhost:3000"
+        }
+    ],
+    "ref": "8f-XVD8Tv7zq7M-1WuARGWEXEHCi2EVNj2NL5Fu0WxFb1L26hFKKd73ayIkp4BaC"
+}

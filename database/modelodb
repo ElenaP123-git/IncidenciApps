@@ -50,8 +50,9 @@ CREATE TABLE IF NOT EXISTS Incidencia (
     tecnico INTEGER,
     tipo INTEGER NOT NULL,
 
+    titulo VARCHAR(150) NOT NULL,
     descripcion TEXT NOT NULL,
-    estado VARCHAR(30) NOT NULL DEFAULT 'abierta',
+    estado VARCHAR(30) NOT NULL DEFAULT 'pendiente',
     fecha_creacion TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     prioridad VARCHAR(20) NOT NULL DEFAULT 'media',
 
