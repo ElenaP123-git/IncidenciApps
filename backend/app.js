@@ -21,6 +21,8 @@ app.get('/api/estado', (req, res) => {
 // Aquí irán las rutas de cada entidad:
 app.use('/api/auth', require('./routes/auth.routes'));
 app.use('/api/incidencias', require('./routes/incidencias.routes'));
+app.use('/api/tipos-incidencia', require('./routes/tipos.routes'));
+app.use('/api/comentarios', require('./routes/comentarios.routes'));
 app.get('/api/usuarios/:id/incidencias',
   require('./middlewares/auth').verificarToken,
   require('./controllers/incidencias.controller').deUsuario);
