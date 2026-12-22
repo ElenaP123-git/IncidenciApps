@@ -2,7 +2,7 @@
 
 API REST de IncidenciApps, hecha con Node.js, Express y PostgreSQL.
 
-> Sprint 2: el CRUD de incidencias (entidad principal) está programado. El resto de entidades llegan en los siguientes sprints.
+> Sprint 3: inicio de sesión con JWT y bcrypt, roles, tipos de incidencia y comentarios. Todas las rutas y permisos están en `docs/api.md`.
 
 ## Requisitos
 
@@ -56,6 +56,9 @@ Se definen en el fichero `.env`, que **no se sube a GitHub**. La plantilla es `.
 | `DB_USER` | Usuario de la base de datos | `postgres` |
 | `DB_PASSWORD` | Contraseña del usuario | (tu contraseña) |
 | `DB_NAME` | Nombre de la base de datos | `incidenciapps` |
+| `DATABASE_URL` | Solo en producción: sustituye a las `DB_*` | `postgres://...` |
+| `JWT_SECRET` | Clave para firmar los tokens. Larga y aleatoria; la API no arranca sin ella | (genera una con `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`) |
+| `FRONTEND_URL` | Origen del frontend permitido por CORS | `http://127.0.0.1:5500` |
 
 ## Estructura
 
@@ -65,6 +68,7 @@ El código está organizado por capas, y cada una tiene una única responsabilid
 backend/
 ├── app.js               Crea Express, registra las rutas y el manejador de errores
 ├── db.js                Conexión a PostgreSQL (lee las credenciales del .env)
+├── middlewares/auth.js  verificarToken (401) y soloRol (403)
 ├── routes/              Asocia método HTTP + URL con una función del controlador
 ├── controllers/         Lee la petición, llama al servicio y responde con el código HTTP
 ├── services/            Reglas de negocio
@@ -98,16 +102,16 @@ const { rows } = await pool.query('SELECT * FROM incidencia WHERE id = $1', [id]
 
 ## Rutas disponibles
 
-| Método | Ruta | Descripción | Respuesta |
-|---|---|---|---|
-| GET | `/api/estado` | Comprueba que la API está en marcha | `200` `{ "ok": true }` |
-| GET | `/api/incidencias?cif_empresa=...` | Lista las incidencias de una empresa | `200` + lista, `400` |
-| GET | `/api/incidencias/:id` | Detalle de una incidencia | `200`, `400`, `404` |
-| POST | `/api/incidencias` | Crea una incidencia | `201`, `400` |
-| PUT | `/api/incidencias/:id` | Modifica una incidencia | `200`, `400`, `404` |
-| DELETE | `/api/incidencias/:id` | Elimina una incidencia | `200`, `404` |
+Resumen; el detalle de cuerpos, permisos y reglas está en `docs/api.md`.
 
-El diseño completo de las rutas, los cuerpos de ejemplo y las reglas de negocio de cada una están en `docs/api.md`.
+| Ruta | Acceso |
+|---|---|
+| `GET /api/estado` | Público |
+| `POST /api/auth/registro`, `POST /api/auth/login` | Público |
+| `GET /api/auth/yo` | Con sesión |
+| `/api/incidencias` (CRUD), `GET /api/usuarios/:id/incidencias` | Con sesión, según rol |
+| `/api/tipos-incidencia` (CRUD) | Leer: todos · Modificar: administrador |
+| `/api/incidencias/:id/comentarios`, `/api/comentarios/:id` | Con sesión, según rol |
 
 ## Gestión de errores
 
@@ -119,6 +123,9 @@ Todos los errores usan el mismo formato:
 
 | Código | Cuándo |
 |---|---|
+| 401 | Sin sesión, token falso o caducado |
+| 403 | Con sesión pero sin permiso para esa acción |
+| 409 | Conflicto: email o nombre repetido, recurso en uso, cambio simultáneo |
 | 400 | Faltan datos, el JSON está mal formado o no se cumple una regla de negocio |
 | 404 | No existe lo que se pide o la ruta no existe |
 | 500 | Fallo inesperado del servidor (no se muestran detalles internos) |
@@ -133,29 +140,32 @@ throw new ErrorApi(400, 'Faltan datos obligatorios');
 
 El manejador de errores de `app.js` lo convierte en la respuesta HTTP con el código indicado. Los errores inesperados se muestran solo en la terminal del servidor, y el cliente recibe un mensaje genérico.
 
-## Base de datos de pruebas
+## Base de datos de pruebas y usuarios de prueba
 
-Con el esquema (`database/modelodb`) ya creado, carga los datos de ejemplo así:
+`npm run seed` (igual que `npm run reset-db`) crea las tablas si no existen, borra todos los datos y carga `database/datos_prueba.sql`. Hay que repetirlo antes de cada *Run All* porque las pruebas modifican y borran datos.
 
-```bash
-psql -U <usuario> -d incidenciapps -f ../database/datos_prueba.sql
-```
+Todos los usuarios de prueba tienen la contraseña **`Prueba1234`**:
 
-Si ya tenías la base de datos del Sprint 1, ejecuta antes `database/migracion_sprint2.sql` (añade la columna `titulo` y unifica estados y roles).
+| Rol | Email | Empresa |
+|---|---|---|
+| Administrador | `isabel.vega@talleresnorte.example` | Talleres Mecánicos Norte (B41100001) |
+| Técnico | `carlos.ruiz@talleresnorte.example` | Talleres Mecánicos Norte |
+| Trabajador | `laura.gomez@talleresnorte.example` | Talleres Mecánicos Norte |
+| Administrador | `raul.benitez@distlevante.example` | Distribuciones Levante (B41100002) |
 
-Para volver a dejar los datos de prueba como al principio (borra todo y los vuelve a insertar):
+(Hay más usuarios de otras empresas en `datos_prueba.sql`.)
 
-```bash
-npm run reset-db
-```
+Si ya tenías la base de datos del Sprint 1, ejecuta antes `database/migracion_sprint2.sql`.
 
 ## Pruebas con Thunder Client
 
-La colección y el entorno están en `docs/pruebas/`. Para usarlos:
+La colección y los entornos están en `docs/pruebas/`. Para usarlos:
 
-1. Arranca la API (`npm run dev`) y ejecuta `npm run reset-db`.
+1. Arranca la API (`npm run dev`) y ejecuta `npm run seed`.
 2. En Thunder Client: *Collections*, menú de las tres rayas, *Import* y elige `incidenciapps_collection.json`; en *Env* importa `incidenciapps_env_local.json` y márcalo como activo.
-3. Pulsa *Run All* en la colección. Hay que repetir `npm run reset-db` antes de cada ejecución, porque las pruebas modifican y borran datos.
+3. Pulsa *Run All*. La carpeta **Auth** va la primera: hace los login y guarda `token`, `tokenTecnico`, `tokenAdmin` y `tokenOtra` en el entorno; el resto de peticiones los usan.
+
+Sin Thunder Client también se puede ejecutar desde la raíz del repo: `node tools/ejecutar_coleccion.js`.
 
 ## Scripts
 
@@ -163,4 +173,4 @@ La colección y el entorno están en `docs/pruebas/`. Para usarlos:
 |---|---|
 | `npm run dev` | Arranca la API y la reinicia al guardar cambios |
 | `npm start` | Arranca la API |
-| `npm run reset-db` | Restaura los datos de prueba |
+| `npm run seed` / `npm run reset-db` | Crea las tablas si faltan y restaura los datos de prueba |

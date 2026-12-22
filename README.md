@@ -80,3 +80,14 @@ El flujo de trabajo se coordina mediante un tablero Kanban en Trello:
 ### 3.3 Control de Versiones y Código (Git)
 * **Enlace a Git:** [Repositorio GitHub - IncidenciApps](https://github.com/ElenaP123-git/IncidenciApps.git)
 * **Política de Commits:** Los comentarios de los commits serán descriptivos dependiendo de lo que se haya actualizado en el proyecto (ej: `subo actualización en dashboard`).
+---
+
+## 4. Cómo arrancar el proyecto
+
+1. PostgreSQL en marcha con una base de datos vacía (`incidenciapps`).
+2. **Backend**: `cd backend`, `npm install`, copia `.env.example` a `.env` y rellénalo (incluida `JWT_SECRET`), `npm run seed` y `npm run dev`. Detalle en `backend/README.md`.
+3. **Frontend**: abre la carpeta `frontend/` con Live Server (puerto 5500) y entra en `http://127.0.0.1:5500/login.html`.
+
+Usuarios de prueba (contraseña `Prueba1234`): `isabel.vega@talleresnorte.example` (administrador), `carlos.ruiz@talleresnorte.example` (técnico) y `laura.gomez@talleresnorte.example` (trabajador).
+
+Documentación: `docs/api.md` (rutas y permisos), `docs/despliegue.md`, `docs/planificacion.md` y `docs/alcance.md`.

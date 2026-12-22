@@ -3,29 +3,10 @@ const repo = require('../repositories/incidencias.repository');
 const usuariosRepo = require('../repositories/usuarios.repository');
 const tiposRepo = require('../repositories/tipos.repository');
 const { ErrorApi } = require('../utils/errores');
+const { validarId, validarTexto } = require('../utils/validar');
 
 const ESTADOS = ['pendiente', 'en_proceso', 'resuelta'];
 const PRIORIDADES = ['baja', 'media', 'alta', 'critica'];
-const MAX_ID = 2147483647;
-
-function validarId(valor, nombre) {
-  const texto = typeof valor === 'number' || typeof valor === 'string' ? String(valor) : '';
-  const n = Number(texto);
-  if (!/^\d+$/.test(texto) || n < 1 || n > MAX_ID) {
-    throw new ErrorApi(400, `${nombre} debe ser un número entero positivo`);
-  }
-  return n;
-}
-
-function validarTexto(valor, nombre, max) {
-  if (typeof valor !== 'string' || valor.trim() === '') {
-    throw new ErrorApi(400, `${nombre} es obligatorio`);
-  }
-  if (max && valor.trim().length > max) {
-    throw new ErrorApi(400, `${nombre} no puede superar ${max} caracteres`);
-  }
-  return valor.trim();
-}
 
 function validarPrioridad(valor) {
   if (!PRIORIDADES.includes(valor)) {
@@ -39,36 +20,43 @@ function validarEstado(valor) {
   }
 }
 
-exports.listar = async (cifEmpresa) => {
-  const cif = validarTexto(cifEmpresa, 'cif_empresa', 20);
-  return repo.listarPorEmpresa(cif);
-};
-
-exports.obtener = async (id) => {
+// Devuelve la incidencia solo si el usuario puede verla
+async function obtenerVisible(id, usuario) {
   const incidencia = await repo.buscarPorId(validarId(id, 'id'));
-  if (!incidencia) throw new ErrorApi(404, 'Incidencia no encontrada');
+  // RN-01: la de otra empresa responde 404 para no revelar que existe
+  if (!incidencia || incidencia.cif_empresa !== usuario.cif) {
+    throw new ErrorApi(404, 'Incidencia no encontrada');
+  }
+  if (usuario.rol === 'trabajador' && incidencia.creador !== usuario.id) {
+    throw new ErrorApi(403, 'No tienes permiso: la incidencia es de otro usuario');
+  }
   return incidencia;
+}
+
+exports.obtener = obtenerVisible;
+
+// La empresa sale del token, nunca de lo que mande el cliente
+exports.listar = (usuario) =>
+  repo.listarPorEmpresa(usuario.cif, usuario.rol === 'trabajador' ? usuario.id : null);
+
+exports.listarDeUsuario = async (idUsuario, usuario) => {
+  const id = validarId(idUsuario, 'id');
+  if (id !== usuario.id && usuario.rol !== 'admin') throw new ErrorApi(403, 'No tienes permiso');
+  const buscado = await usuariosRepo.buscarPorId(id);
+  if (!buscado || buscado.cif !== usuario.cif) throw new ErrorApi(404, 'Usuario no encontrado');
+  return repo.listarPorEmpresa(usuario.cif, id);
 };
 
-exports.crear = async (datos = {}) => {
+exports.crear = async (datos = {}, usuario) => {
+  const cifEmpresa = usuario.cif;
+  const creador = usuario.id;
   // Datos obligatorios
-  const cifEmpresa = validarTexto(datos.cif_empresa, 'cif_empresa', 20);
-  const creador = validarId(datos.creador, 'creador');
   const tipo = validarId(datos.tipo, 'tipo');
   const titulo = validarTexto(datos.titulo, 'titulo', 150);
   const descripcion = validarTexto(datos.descripcion, 'descripcion');
   const prioridad = datos.prioridad ?? 'media';
   validarPrioridad(prioridad);
 
-  const usuario = await usuariosRepo.buscarPorId(creador);
-  if (!usuario) throw new ErrorApi(400, 'El creador indicado no existe');
-  if (usuario.rol !== 'trabajador') {
-    throw new ErrorApi(400, 'Solo un usuario con rol trabajador puede crear incidencias (RN-03)');
-  }
-
-  if (usuario.cif !== cifEmpresa) {
-    throw new ErrorApi(400, 'El creador no pertenece a la empresa indicada (RN-01)');
-  }
   const tipoIncidencia = await tiposRepo.buscarPorId(tipo);
   if (!tipoIncidencia) throw new ErrorApi(400, 'El tipo de incidencia indicado no existe');
   if (tipoIncidencia.cif !== cifEmpresa) {
@@ -78,10 +66,33 @@ exports.crear = async (datos = {}) => {
   return repo.insertar({ cif_empresa: cifEmpresa, creador, tipo, titulo, descripcion, prioridad });
 };
 
-exports.modificar = async (id, datos = {}) => {
-  const idIncidencia = validarId(id, 'id');
-  const actual = await repo.buscarPorId(idIncidencia);
-  if (!actual) throw new ErrorApi(404, 'Incidencia no encontrada');
+// Qué puede cambiar cada rol (RN-05 incluida)
+function comprobarPermisos(actual, datos, usuario) {
+  if (usuario.rol === 'admin') return;
+  const prohibido = (mensaje) => { throw new ErrorApi(403, `No tienes permiso: ${mensaje}`); };
+
+  if (usuario.rol === 'trabajador') {
+    if ('estado' in datos || 'tecnico' in datos) prohibido('no puedes cambiar el estado ni el técnico (RN-05)');
+    if (actual.estado !== 'pendiente') prohibido('solo puedes editar incidencias pendientes');
+    return;
+  }
+
+  // Técnico: se autoasigna las libres y trabaja sobre las suyas
+  const esSuya = actual.tecnico === usuario.id;
+  const seLaAsigna = actual.tecnico === null && Number(datos.tecnico) === usuario.id;
+  if (!esSuya && !seLaAsigna) prohibido('la incidencia no está asignada a ti');
+  if ('tecnico' in datos && datos.tecnico !== null && Number(datos.tecnico) !== usuario.id) {
+    prohibido('solo un administrador asigna a otro técnico');
+  }
+  if ('titulo' in datos || 'descripcion' in datos || 'tipo' in datos) {
+    prohibido('el técnico no edita los datos del ticket');
+  }
+}
+
+exports.modificar = async (id, datos = {}, usuario) => {
+  const actual = await obtenerVisible(id, usuario);
+  const idIncidencia = actual.id;
+  comprobarPermisos(actual, datos, usuario);
 
   const CAMPOS = ['titulo', 'descripcion', 'tipo', 'prioridad', 'estado', 'tecnico'];
   if (!CAMPOS.some((campo) => campo in datos)) {
@@ -146,10 +157,12 @@ exports.modificar = async (id, datos = {}) => {
     throw new ErrorApi(400, 'Una incidencia con técnico no puede estar pendiente (RN-06)');
   }
 
-  return repo.actualizar(idIncidencia, nueva);
+  const guardada = await repo.actualizar(idIncidencia, nueva, actual.tecnico);
+  if (!guardada) throw new ErrorApi(409, 'La incidencia ha cambiado mientras la editabas. Recarga la lista');
+  return guardada;
 };
 
-exports.eliminar = async (id) => {
-  const borrada = await repo.eliminar(validarId(id, 'id'));
-  if (!borrada) throw new ErrorApi(404, 'Incidencia no encontrada');
+exports.eliminar = async (id, usuario) => {
+  const incidencia = await obtenerVisible(id, usuario);
+  await repo.eliminar(incidencia.id);
 };
