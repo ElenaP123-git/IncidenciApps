@@ -16,7 +16,7 @@ Equipo 3, Elena y Jesús, 2.º DAM. Documento del Sprint 2.
 
 | Debe tener (Must) | Debería tener (Should) | Podría tener (Could) | No tendrá en este proyecto (Won't) |
 |---|---|---|---|
-| Registro de empresa e inicio de sesión (JWT + bcrypt) | Adjuntar una imagen a la incidencia (máx. 5 MB) | Modo oscuro | Pasarela de pago / modelo Freemium de pago |
+| Registro de usuario e inicio de sesión (JWT + bcrypt), hecho en el Sprint 3 | Adjuntar una imagen a la incidencia (máx. 5 MB) | Modo oscuro | Pasarela de pago / modelo Freemium de pago |
 | Roles: administrador, técnico y trabajador | Aviso por correo al técnico y al trabajador | Filtros y búsqueda avanzada de incidencias | App nativa para Android e iOS |
 | CRUD de incidencias con sus reglas de negocio | Dashboard estadístico para el administrador | Exportar incidencias a CSV | Importar datos desde Jira, GLPI u otros sistemas |
 | Tipos de incidencia propios de cada empresa | Prioridades personalizables por empresa | Tiempo estimado de respuesta (SLA) por prioridad | Chat en tiempo real entre trabajador y técnico |
@@ -36,3 +36,7 @@ Una tarea está terminada cuando:
 - La tarjeta de Trello está en «Hecho».
 - Funciona en el ordenador del otro compañero siguiendo solo el README.
 - Los commits siguen la convención `feat:`, `fix:`, `test:`, `docs:`.
+
+## 4. Cambios del Sprint 3
+
+Para llegar al 19 de febrero pasan a la columna **Won't**: modo oscuro, exportar incidencias a CSV, filtros y búsqueda avanzada, SLA por prioridad y prioridades personalizables por empresa. El registro de una empresa nueva (alta de empresa con su primer administrador) tampoco entra: en el Sprint 3 el registro público crea trabajadores de una empresa existente y las empresas y administradores los carga el `seed`. Planificación en `docs/planificacion.md`.

@@ -1,0 +1,1 @@
+Aquí van las capturas de login.html, incidencias.html y del Run All de Thunder Client (ver docs/despliegue.md y la guía del Sprint 3).
