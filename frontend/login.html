@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · IncidenciApp</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <main class="acceso">
+    <h1>IncidenciApp</h1>
+    <p class="suave">Entra con la cuenta de tu empresa.</p>
+    <form id="form-login">
+      <div class="campo">
+        <label class="campo__etiqueta" for="email">Email</label>
+        <div class="campo__control">
+          <input class="campo__entrada" id="email" name="email" type="email" autocomplete="username" required>
+        </div>
+      </div>
+      <div class="campo">
+        <label class="campo__etiqueta" for="password">Contraseña</label>
+        <div class="campo__control">
+          <input class="campo__entrada" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+      </div>
+      <p class="aviso" id="error" role="alert"></p>
+      <button class="btn btn--principal" type="submit">Iniciar sesión</button>
+    </form>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
