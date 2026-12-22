@@ -1,14 +1,29 @@
 {
     "clientName": "Thunder Client",
     "environmentName": "pruebaslocal",
-    "environmentId": "c50531ac-e1b7-4525-a16a-8c95d64bb686",
-    "dateExported": "2026-12-03T21:34:41.616Z",
+    "environmentId": "e6b612bf-d985-5024-a244-4206e5dd869d",
+    "dateExported": "2026-12-21T10:00:00.000Z",
     "version": "1.2",
     "variables": [
         {
             "name": "baseurl",
             "value": "http://localhost:3000"
+        },
+        {
+            "name": "token",
+            "value": ""
+        },
+        {
+            "name": "tokenTecnico",
+            "value": ""
+        },
+        {
+            "name": "tokenAdmin",
+            "value": ""
+        },
+        {
+            "name": "tokenOtra",
+            "value": ""
         }
-    ],
-    "ref": "8f-XVD8Tv7zq7M-1WuARGWEXEHCi2EVNj2NL5Fu0WxFb1L26hFKKd73ayIkp4BaC"
+    ]
 }

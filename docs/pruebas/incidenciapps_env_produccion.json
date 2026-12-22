@@ -1,0 +1,29 @@
+{
+    "clientName": "Thunder Client",
+    "environmentName": "produccion",
+    "environmentId": "c8926f2c-86b5-5120-8b43-2dc46aca13c2",
+    "dateExported": "2026-12-21T10:00:00.000Z",
+    "version": "1.2",
+    "variables": [
+        {
+            "name": "baseurl",
+            "value": "https://CAMBIAR-por-la-url-de-Render.onrender.com"
+        },
+        {
+            "name": "token",
+            "value": ""
+        },
+        {
+            "name": "tokenTecnico",
+            "value": ""
+        },
+        {
+            "name": "tokenAdmin",
+            "value": ""
+        },
+        {
+            "name": "tokenOtra",
+            "value": ""
+        }
+    ]
+}
