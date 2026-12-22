@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Incidencias · IncidenciApp</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="panel__cabecera">
+      <div>
+        <h1>Incidencias</h1>
+        <p class="suave" id="usuario"></p>
+      </div>
+      <button class="btn btn--secundario" id="salir" type="button">Cerrar sesión</button>
+    </header>
+    <p class="aviso" id="estado" role="status">Cargando incidencias…</p>
+    <section class="rejilla" id="lista" aria-label="Lista de incidencias"></section>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/incidencias.js"></script>
+</body>
+</html>
