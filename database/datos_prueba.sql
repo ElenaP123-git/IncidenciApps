@@ -1,3 +1,4 @@
+-- Contraseña de todos los usuarios de prueba: Prueba1234 (aquí solo está su hash bcrypt)
 
 BEGIN;
 
@@ -16,22 +17,22 @@ INSERT INTO Empresa (cif, nombre, fecha_alta) VALUES
 -- ---------------------------------------------------------------------
 INSERT INTO Usuario (cif, nombre, email, password_hash, rol) VALUES
     -- Talleres Mecánicos Norte
-    ('B41100001', 'Isabel Vega Marín',     'isabel.vega@talleresnorte.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'admin'),
-    ('B41100001', 'Carlos Ruiz Ortega',    'carlos.ruiz@talleresnorte.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100001', 'Laura Gómez Pérez',     'laura.gomez@talleresnorte.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
+    ('B41100001', 'Isabel Vega Marín',     'isabel.vega@talleresnorte.example',     '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'admin'),
+    ('B41100001', 'Carlos Ruiz Ortega',    'carlos.ruiz@talleresnorte.example',     '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'tecnico'),
+    ('B41100001', 'Laura Gómez Pérez',     'laura.gomez@talleresnorte.example',     '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'trabajador'),
     -- Distribuciones Levante
-    ('B41100002', 'Raúl Benítez Soto',     'raul.benitez@distlevante.example',      '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'admin'),
-    ('B41100002', 'Miguel Torres Vidal',   'miguel.torres@distlevante.example',     '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100002', 'Ana Sánchez Mora',      'ana.sanchez@distlevante.example',       '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
+    ('B41100002', 'Raúl Benítez Soto',     'raul.benitez@distlevante.example',      '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'admin'),
+    ('B41100002', 'Miguel Torres Vidal',   'miguel.torres@distlevante.example',     '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'tecnico'),
+    ('B41100002', 'Ana Sánchez Mora',      'ana.sanchez@distlevante.example',       '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'trabajador'),
     -- Clínica Dental Sonrisa
-    ('B41100003', 'Javier Molina Cano',    'javier.molina@clinicasonrisa.example',  '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100003', 'Elena Navarro Gil',     'elena.navarro@clinicasonrisa.example',  '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
+    ('B41100003', 'Javier Molina Cano',    'javier.molina@clinicasonrisa.example',  '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'tecnico'),
+    ('B41100003', 'Elena Navarro Gil',     'elena.navarro@clinicasonrisa.example',  '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'trabajador'),
     -- Hostelería Plaza Mayor
-    ('A41100004', 'Sofía Delgado Reyes',   'sofia.delgado@plazamayor.example',      '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('A41100004', 'Pablo Ramos Ibáñez',    'pablo.ramos@plazamayor.example',        '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador'),
+    ('A41100004', 'Sofía Delgado Reyes',   'sofia.delgado@plazamayor.example',      '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'tecnico'),
+    ('A41100004', 'Pablo Ramos Ibáñez',    'pablo.ramos@plazamayor.example',        '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'trabajador'),
     -- Academia Futuro Formación
-    ('B41100005', 'David Herrera Luna',    'david.herrera@academiafuturo.example',  '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'tecnico'),
-    ('B41100005', 'Marta Castillo Rubio',  'marta.castillo@academiafuturo.example', '$2b$10$FICTICIOhashDePruebaNoEsUnaContrasenaReal0000000000000', 'trabajador');
+    ('B41100005', 'David Herrera Luna',    'david.herrera@academiafuturo.example',  '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'tecnico'),
+    ('B41100005', 'Marta Castillo Rubio',  'marta.castillo@academiafuturo.example', '$2b$10$.YcYfd0GUZ34djy8jlxu1O9dD0chKMDG.arytTLfkzS/O4yL6ZUZe', 'trabajador');
 
 -- ---------------------------------------------------------------------
 -- TIPO_INCIDENCIA

@@ -3,7 +3,7 @@
 -- Esquema de la base de datos para PostgreSQL
 --
 -- Valores previstos para las columnas de texto (se validan en el backend):
---   Usuario.rol           = administrador | tecnico | trabajador
+--   Usuario.rol           = admin | tecnico | trabajador
 --   Incidencia.estado     = pendiente | en_proceso | resuelta
 --   Incidencia.prioridad  = baja | media | alta | critica
 -- =====================================================================

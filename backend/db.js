@@ -1,6 +1,7 @@
 const { Pool } = require('pg');
 
-const pool = new Pool({
+// En producción basta con DATABASE_URL; en local se usan las variables DB_*
+const pool = new Pool(process.env.DATABASE_URL ? { connectionString: process.env.DATABASE_URL } : {
   host: process.env.DB_HOST,
   port: process.env.DB_PORT,
   user: process.env.DB_USER,
