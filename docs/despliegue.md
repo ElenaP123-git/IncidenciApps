@@ -23,7 +23,7 @@ Todavía no se publica la aplicación; este documento deja escrito cómo se har�
 ## 4. Pasos (desde cero)
 
 1. Crear en Render una base de datos PostgreSQL y copiar su *Internal Database URL*.
-2. *New Web Service* desde el repositorio, rama `main`, *Root Directory* `backend`. Build: `npm install`. Start: `npm start`.
+2. *New Web Service* desde el repositorio, rama `master`, *Root Directory* `backend`. Build: `npm install`. Start: `npm start`.
 3. Añadir las tres variables del apartado 3 en *Environment*.
 4. Cambiar `API` en `frontend/js/config.js` por la URL del Web Service (`https://.../api`).
 5. *New Static Site* desde el mismo repositorio, *Publish directory* `frontend`. Copiar su URL en `FRONTEND_URL` y volver a desplegar la API.
@@ -43,7 +43,7 @@ Todavía no se publica la aplicación; este documento deja escrito cómo se har�
 
 ## 7. Vuelta atrás
 
-- **Código:** en Render, *Events*, *Rollback* al despliegue anterior; o volver a la etiqueta anterior de `main` (`git checkout v0.3`) y redesplegar.
+- **Código:** en Render, *Events*, *Rollback* al despliegue anterior; o volver a la etiqueta anterior de `master` (`git checkout v0.3`) y redesplegar.
 - **Datos:** restaurar la última copia con `psql "$DATABASE_URL" < copia-AAAA-MM-DD.sql`.
 - Si el fallo es de configuración, corregir la variable en *Environment* (Render reinicia el servicio solo).
 
