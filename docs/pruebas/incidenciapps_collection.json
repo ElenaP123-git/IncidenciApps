@@ -2,35 +2,388 @@
     "clientName": "Thunder Client",
     "collectionName": "Incidenciapps",
     "collectionId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-    "dateExported": "2026-12-03T21:34:07.959Z",
+    "dateExported": "2026-12-21T21:38:07.254965Z",
     "version": "1.4",
     "folders": [
         {
-            "_id": "cf992864-6898-44f3-9fc6-46036cc893b6",
-            "name": "Sistema",
+            "_id": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "Auth",
             "containerId": "",
-            "created": "2026-12-03T20:46:56.439Z",
+            "created": "2026-12-21T10:00:00.000Z",
             "sortNum": 10000
         },
         {
-            "_id": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
+            "_id": "b234c5e6-1c5c-5428-848e-8e9bb982428a",
+            "name": "Sistema",
+            "containerId": "",
+            "created": "2026-12-21T10:00:00.000Z",
+            "sortNum": 20000
+        },
+        {
+            "_id": "29d33f18-2187-5929-83d3-805b5d6f27c6",
             "name": "Incidencias",
             "containerId": "",
-            "created": "2026-12-03T20:47:03.044Z",
-            "sortNum": 20000
+            "created": "2026-12-21T10:00:00.000Z",
+            "sortNum": 30000
+        },
+        {
+            "_id": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "Tipos",
+            "containerId": "",
+            "created": "2026-12-21T10:00:00.000Z",
+            "sortNum": 40000
+        },
+        {
+            "_id": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "Comentarios",
+            "containerId": "",
+            "created": "2026-12-21T10:00:00.000Z",
+            "sortNum": 50000
         }
     ],
     "requests": [
         {
-            "_id": "f0869313-a31b-4bbc-9bfc-46e20c301486",
+            "_id": "9a608867-906a-5984-9140-5aa38d3a9470",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "cf992864-6898-44f3-9fc6-46036cc893b6",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "OK - Login trabajador",
+            "url": "{{baseurl}}/api/auth/login",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.token",
+                    "action": "exists",
+                    "value": ""
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{token}}"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"email\": \"laura.gomez@talleresnorte.example\", \"password\": \"Prueba1234\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "bb3d2d02-7443-504c-b793-f2be319b9d85",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "OK - Login técnico",
+            "url": "{{baseurl}}/api/auth/login",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.token",
+                    "action": "exists",
+                    "value": ""
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{tokenTecnico}}"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"email\": \"carlos.ruiz@talleresnorte.example\", \"password\": \"Prueba1234\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "4ebc555e-654c-5d95-b73d-f63e2950310e",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "OK - Login administrador",
+            "url": "{{baseurl}}/api/auth/login",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.token",
+                    "action": "exists",
+                    "value": ""
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{tokenAdmin}}"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"email\": \"isabel.vega@talleresnorte.example\", \"password\": \"Prueba1234\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "437eb3f7-3c29-58aa-bd88-8ba3c7fbed3e",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "OK - Login administrador de otra empresa",
+            "url": "{{baseurl}}/api/auth/login",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.token",
+                    "action": "exists",
+                    "value": ""
+                },
+                {
+                    "type": "set-env-var",
+                    "custom": "json.token",
+                    "action": "setto",
+                    "value": "{{tokenOtra}}"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"email\": \"raul.benitez@distlevante.example\", \"password\": \"Prueba1234\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "f6cd8904-e9e5-52d5-8718-a333669264fe",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "ERROR - Login con contraseña incorrecta (401)",
+            "url": "{{baseurl}}/api/auth/login",
+            "method": "POST",
+            "sortNum": 50000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "contains",
+                    "value": "incorrectos"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"email\":\"laura.gomez@talleresnorte.example\",\"password\":\"mala\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "b6f88064-0de3-5dfe-ae6c-25baf2b706e9",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "OK - Registro de usuario nuevo (rol trabajador)",
+            "url": "{{baseurl}}/api/auth/registro",
+            "method": "POST",
+            "sortNum": 60000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.rol",
+                    "action": "equal",
+                    "value": "trabajador"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"cif_empresa\":\"B41100001\",\"nombre\":\"Nuevo Usuario\",\"email\":\"nuevo@talleresnorte.example\",\"password\":\"Prueba1234\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "1600588b-e403-50c3-911b-c35281374168",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "ERROR - Registro con email repetido (409)",
+            "url": "{{baseurl}}/api/auth/registro",
+            "method": "POST",
+            "sortNum": 70000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "contains",
+                    "value": "email"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"cif_empresa\":\"B41100001\",\"nombre\":\"Otra Laura\",\"email\":\"laura.gomez@talleresnorte.example\",\"password\":\"Prueba1234\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "f995f691-5dfc-5c61-8260-05a813830116",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "ERROR - Registro con datos incompletos (400)",
+            "url": "{{baseurl}}/api/auth/registro",
+            "method": "POST",
+            "sortNum": 80000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"email\":\"a@b.es\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "7d4d7a51-e504-5f73-9cf0-dea1596acc82",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "OK - Datos del usuario de la sesión",
+            "url": "{{baseurl}}/api/auth/yo",
+            "method": "GET",
+            "sortNum": 90000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.email",
+                    "action": "equal",
+                    "value": "laura.gomez@talleresnorte.example"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "f00776c2-cae8-5c72-93e8-5984625b2a66",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "94527341-817a-53c5-8e17-06c2b4976703",
+            "name": "ERROR - Datos de la sesión sin token (401)",
+            "url": "{{baseurl}}/api/auth/yo",
+            "method": "GET",
+            "sortNum": 100000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                }
+            ]
+        },
+        {
+            "_id": "e2814e75-053f-5d31-8b33-fe01aedbb091",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "b234c5e6-1c5c-5428-848e-8e9bb982428a",
             "name": "OK - Estado de la API",
             "url": "{{baseurl}}/api/estado",
             "method": "GET",
-            "sortNum": 10000,
-            "created": "2026-12-03T20:47:40.483Z",
-            "modified": "2026-12-03T20:47:40.483Z",
+            "sortNum": 110000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
             "tests": [
                 {
@@ -48,23 +401,60 @@
             ]
         },
         {
-            "_id": "cc2a2027-9fc6-4c8f-a397-04a4f9703d74",
+            "_id": "a17f549c-5fe7-5ccc-a96e-82e6f4bba37d",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "OK - Listar incidencias de la empresa",
-            "url": "{{baseurl}}/api/incidencias?cif_empresa=B41100001",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Listar sin sesión (401)",
+            "url": "{{baseurl}}/api/incidencias",
             "method": "GET",
-            "sortNum": 10000,
-            "created": "2026-12-03T20:50:46.167Z",
-            "modified": "2026-12-03T20:50:46.167Z",
+            "sortNum": 120000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
-            "params": [
+            "tests": [
                 {
-                    "name": "cif_empresa",
-                    "value": "B41100001",
-                    "isPath": false
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                }
+            ]
+        },
+        {
+            "_id": "108953db-ae27-55fc-a439-ec4791753586",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Token falso (401)",
+            "url": "{{baseurl}}/api/incidencias",
+            "method": "GET",
+            "sortNum": 130000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
                 }
             ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenFalso}}"
+            }
+        },
+        {
+            "_id": "4c8122e6-f7e6-58ef-b706-907b8b20894f",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Listar incidencias (trabajador: solo las suyas)",
+            "url": "{{baseurl}}/api/incidencias",
+            "method": "GET",
+            "sortNum": 140000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -78,44 +468,22 @@
                     "action": "istype",
                     "value": "array"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
         },
         {
-            "_id": "45df22c8-9f60-46ba-a6e4-4155712033ee",
+            "_id": "1aaa38d7-0320-516d-b19a-1f1a4d424781",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Listar sin cif_empresa (400)",
-            "url": "{{baseurl}}/api/incidencias",
-            "method": "GET",
-            "sortNum": 30000,
-            "created": "2026-12-03T20:57:49.990Z",
-            "modified": "2026-12-03T20:57:49.990Z",
-            "headers": [],
-            "tests": [
-                {
-                    "type": "res-code",
-                    "custom": "",
-                    "action": "equal",
-                    "value": "400"
-                },
-                {
-                    "type": "json-query",
-                    "custom": "json.error",
-                    "action": "contains",
-                    "value": "cif_empresa"
-                }
-            ]
-        },
-        {
-            "_id": "17334027-aeea-473c-bc68-9f63ce753c75",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
             "name": "OK - Incidencia por id (1)",
             "url": "{{baseurl}}/api/incidencias/1",
             "method": "GET",
-            "sortNum": 50000,
-            "created": "2026-12-03T21:01:21.529Z",
-            "modified": "2026-12-03T21:01:21.529Z",
+            "sortNum": 150000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
             "tests": [
                 {
@@ -126,28 +494,26 @@
                 },
                 {
                     "type": "json-query",
-                    "custom": "json.id",
-                    "action": "equal",
-                    "value": "1"
-                },
-                {
-                    "type": "json-query",
                     "custom": "json.titulo",
                     "action": "equal",
                     "value": "Elevador del taller 2 averiado"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
         },
         {
-            "_id": "c9a0615f-4655-4493-ad02-bd2b18518109",
+            "_id": "1739615f-2b66-5808-a22d-3486d1764b1f",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Incidencia inexistente (999)",
-            "url": "{{baseurl}}/api/incidencias/999",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Incidencia de otra empresa (404, RN-01)",
+            "url": "{{baseurl}}/api/incidencias/4",
             "method": "GET",
-            "sortNum": 70000,
-            "created": "2026-12-03T21:02:31.622Z",
-            "modified": "2026-12-03T21:02:31.622Z",
+            "sortNum": 160000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
             "tests": [
                 {
@@ -155,25 +521,23 @@
                     "custom": "",
                     "action": "equal",
                     "value": "404"
-                },
-                {
-                    "type": "json-query",
-                    "custom": "json.error",
-                    "action": "contains",
-                    "value": "no encontrada"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
         },
         {
-            "_id": "84b5b572-c2c1-4606-bc23-8380f137c748",
+            "_id": "7252c944-9f44-5f7c-baa5-62c9f4c03dee",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Id no nuérico (abc)",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Id no numérico (400)",
             "url": "{{baseurl}}/api/incidencias/abc",
             "method": "GET",
-            "sortNum": 80000,
-            "created": "2026-12-03T21:03:31.247Z",
-            "modified": "2026-12-03T21:03:31.247Z",
+            "sortNum": 170000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
             "tests": [
                 {
@@ -188,33 +552,53 @@
                     "action": "contains",
                     "value": "número entero"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
         },
         {
-            "_id": "c2c2be79-8aa5-4dea-8572-a4e42de37cac",
+            "_id": "3677be81-5331-5a63-a004-402f197e1f03",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "OK - Crear incidencia",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Incidencia inexistente (404)",
+            "url": "{{baseurl}}/api/incidencias/999",
+            "method": "GET",
+            "sortNum": 180000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.error",
+                    "action": "contains",
+                    "value": "no encontrada"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "05307e41-aa52-5454-a8c7-f6b84059ac48",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Crear incidencia (trabajador)",
             "url": "{{baseurl}}/api/incidencias",
             "method": "POST",
-            "sortNum": 90000,
-            "created": "2026-12-03T21:04:24.553Z",
-            "modified": "2026-12-03T21:04:24.553Z",
+            "sortNum": 190000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
-            "body": {
-                "type": "json",
-                "raw": [
-                    "{",
-                    "  \"cif_empresa\": \"B41100001\",",
-                    "  \"creador\": 3,",
-                    "  \"tipo\": 1,",
-                    "  \"titulo\": \"Monitor sin imagen\",",
-                    "  \"descripcion\": \"El monitor del puesto 4 no da señal.\",",
-                    "  \"prioridad\": \"alta\"",
-                    "}"
-                ],
-                "form": []
-            },
             "tests": [
                 {
                     "type": "res-code",
@@ -230,35 +614,92 @@
                 },
                 {
                     "type": "json-query",
-                    "custom": "json.titulo",
+                    "custom": "json.creador",
                     "action": "equal",
-                    "value": "Monitor sin imagen"
+                    "value": "3"
                 }
-            ]
-        },
-        {
-            "_id": "609ee121-a491-49fa-9f96-10f8664f7bbb",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Crear sin título (400)",
-            "url": "{{baseurl}}/api/incidencias",
-            "method": "POST",
-            "sortNum": 100000,
-            "created": "2026-12-03T21:06:14.692Z",
-            "modified": "2026-12-03T21:06:14.692Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"cif_empresa\": \"B41100001\",",
-                    "  \"creador\": 3,",
-                    "  \"tipo\": 1,",
-                    "  \"descripcion\": \"Sin título\"",
-                    "}"
+                    "{\"tipo\":1,\"titulo\":\"Monitor sin imagen\",\"descripcion\":\"El monitor del puesto 4 no da señal.\",\"prioridad\":\"alta\"}"
                 ],
                 "form": []
+            }
+        },
+        {
+            "_id": "2f4c69fa-1221-5110-b0de-7a97de175d0e",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Crear sin sesión (401)",
+            "url": "{{baseurl}}/api/incidencias",
+            "method": "POST",
+            "sortNum": 200000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"tipo\":1,\"titulo\":\"Monitor sin imagen\",\"descripcion\":\"El monitor del puesto 4 no da señal.\",\"prioridad\":\"alta\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "cf5b6073-e94b-50f8-bb78-a39cadc0c8b9",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Crear siendo técnico (403, RN-03)",
+            "url": "{{baseurl}}/api/incidencias",
+            "method": "POST",
+            "sortNum": 210000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenTecnico}}"
             },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"tipo\":1,\"titulo\":\"Monitor sin imagen\",\"descripcion\":\"El monitor del puesto 4 no da señal.\",\"prioridad\":\"alta\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "f7f07769-8705-59c4-8e55-9bec5f34e6db",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Crear sin título (400)",
+            "url": "{{baseurl}}/api/incidencias",
+            "method": "POST",
+            "sortNum": 220000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -272,33 +713,30 @@
                     "action": "contains",
                     "value": "titulo es obligatorio"
                 }
-            ]
-        },
-        {
-            "_id": "d7671ccb-0a01-4998-a3c3-f3a59861b66c",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Prioridad no válida (400)",
-            "url": "{{baseurl}}/api/incidencias",
-            "method": "POST",
-            "sortNum": 110000,
-            "created": "2026-12-03T21:07:49.090Z",
-            "modified": "2026-12-03T21:07:49.090Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"cif_empresa\": \"B41100001\",",
-                    "  \"creador\": 3,",
-                    "  \"tipo\": 1,",
-                    "  \"titulo\": \"Monitor sin imagen\",",
-                    "  \"descripcion\": \"El monitor del puesto 4 no da señal.\",",
-                    "  \"prioridad\": \"urgentisima\"",
-                    "}"
+                    "{\"tipo\":1,\"descripcion\":\"Sin título\"}"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "b7a2612f-2d8e-5f39-aaf1-bbafd9f19651",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Prioridad no válida (400)",
+            "url": "{{baseurl}}/api/incidencias",
+            "method": "POST",
+            "sortNum": 230000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -312,73 +750,30 @@
                     "action": "contains",
                     "value": "prioridad"
                 }
-            ]
-        },
-        {
-            "_id": "a9a1fdaf-fffe-4e1d-91a2-4f7ca71484ec",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Creador no trabajador (RN-03)",
-            "url": "{{baseurl}}/api/incidencias",
-            "method": "POST",
-            "sortNum": 120000,
-            "created": "2026-12-03T21:10:58.127Z",
-            "modified": "2026-12-03T21:10:58.127Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"cif_empresa\": \"B41100001\",",
-                    "  \"creador\": 2,",
-                    "  \"tipo\": 1,",
-                    "  \"titulo\": \"Monitor sin imagen\",",
-                    "  \"descripcion\": \"El monitor del puesto 4 no da señal.\",",
-                    "  \"prioridad\": \"alta\"",
-                    "}"
+                    "{\"tipo\":1,\"titulo\":\"Monitor sin imagen\",\"descripcion\":\"El monitor del puesto 4 no da señal.\",\"prioridad\":\"urgentisima\"}"
                 ],
                 "form": []
-            },
-            "tests": [
-                {
-                    "type": "res-code",
-                    "custom": "",
-                    "action": "equal",
-                    "value": "400"
-                },
-                {
-                    "type": "json-query",
-                    "custom": "json.error",
-                    "action": "contains",
-                    "value": "RN-03"
-                }
-            ]
+            }
         },
         {
-            "_id": "c45015c8-bd00-46a7-adde-7a6937a8a7f2",
+            "_id": "31caae14-b32b-5c2c-bf4f-bf8f06e976f0",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Tipo de otra empresa (RN-01)",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Tipo de otra empresa (400, RN-01)",
             "url": "{{baseurl}}/api/incidencias",
             "method": "POST",
-            "sortNum": 130000,
-            "created": "2026-12-03T21:11:47.491Z",
-            "modified": "2026-12-03T21:11:47.491Z",
+            "sortNum": 240000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
-            "body": {
-                "type": "json",
-                "raw": [
-                    "{",
-                    "  \"cif_empresa\": \"B41100001\",",
-                    "  \"creador\": 3,",
-                    "  \"tipo\": 3,",
-                    "  \"titulo\": \"Monitor sin imagen\",",
-                    "  \"descripcion\": \"El monitor del puesto 4 no da señal.\",",
-                    "  \"prioridad\": \"alta\"",
-                    "}"
-                ],
-                "form": []
-            },
             "tests": [
                 {
                     "type": "res-code",
@@ -392,26 +787,30 @@
                     "action": "contains",
                     "value": "RN-01"
                 }
-            ]
-        },
-        {
-            "_id": "c2e27306-7aac-4255-af98-29703b29179d",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - JSON mal formado (400)",
-            "url": "{{baseurl}}/api/incidencias",
-            "method": "GET",
-            "sortNum": 140000,
-            "created": "2026-12-03T21:12:48.590Z",
-            "modified": "2026-12-03T21:12:48.590Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{\"cif_empresa\":"
+                    "{\"tipo\":3,\"titulo\":\"Monitor sin imagen\",\"descripcion\":\"El monitor del puesto 4 no da señal.\",\"prioridad\":\"alta\"}"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "c3ef7dc0-e630-573c-97bc-f35d0f1106aa",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - JSON mal formado (400)",
+            "url": "{{baseurl}}/api/incidencias",
+            "method": "POST",
+            "sortNum": 250000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -425,28 +824,30 @@
                     "action": "equal",
                     "value": "JSON mal formado"
                 }
-            ]
-        },
-        {
-            "_id": "741a12fc-192a-4b10-b80a-fe711b1e4648",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "OK - Asignar técnico (pasa a en_proceso)",
-            "url": "{{baseurl}}/api/incidencias/3",
-            "method": "PUT",
-            "sortNum": 150000,
-            "created": "2026-12-03T21:13:56.835Z",
-            "modified": "2026-12-03T21:13:56.835Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"tecnico\": 2",
-                    "}"
+                    "{\"titulo\":"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "b538d86c-c39f-5a2d-8d55-e14d6ef82d1c",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Técnico se autoasigna la incidencia 3 (pasa a en_proceso)",
+            "url": "{{baseurl}}/api/incidencias/3",
+            "method": "PUT",
+            "sortNum": 260000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -466,28 +867,160 @@
                     "action": "equal",
                     "value": "en_proceso"
                 }
-            ]
-        },
-        {
-            "_id": "2b15ef00-e0c2-4d34-b461-5591ac0ce24f",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "OK - Cambiar prioridad",
-            "url": "{{baseurl}}/api/incidencias/3",
-            "method": "PUT",
-            "sortNum": 160000,
-            "created": "2026-12-03T21:15:09.704Z",
-            "modified": "2026-12-03T21:15:09.704Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenTecnico}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"prioridad\": \"critica\"",
-                    "}"
+                    "{\"tecnico\":2}"
                 ],
                 "form": []
+            }
+        },
+        {
+            "_id": "0ed77a25-f0d3-54c4-a4fc-c547f2930ffe",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Técnico edita el título (403)",
+            "url": "{{baseurl}}/api/incidencias/3",
+            "method": "PUT",
+            "sortNum": 270000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenTecnico}}"
             },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"titulo\":\"Otro\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "4283399e-e7ea-57da-8b2a-b25d154d3cff",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Técnico marca como resuelta (RN-05)",
+            "url": "{{baseurl}}/api/incidencias/3",
+            "method": "PUT",
+            "sortNum": 280000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.estado",
+                    "action": "equal",
+                    "value": "resuelta"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenTecnico}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"estado\":\"resuelta\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "f6865856-f3fb-57f0-81dd-c893e61cd89f",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Trabajador intenta resolver (403, RN-05)",
+            "url": "{{baseurl}}/api/incidencias/1",
+            "method": "PUT",
+            "sortNum": 290000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"estado\":\"resuelta\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "484100c1-1cc3-515d-b5c6-bd6ee71a8ae1",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Trabajador edita incidencia ya en proceso (403)",
+            "url": "{{baseurl}}/api/incidencias/1",
+            "method": "PUT",
+            "sortNum": 300000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"titulo\":\"Cambio\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "4b9550e3-9dfd-527c-91b4-2fbb053b2721",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Administrador cambia la prioridad",
+            "url": "{{baseurl}}/api/incidencias/1",
+            "method": "PUT",
+            "sortNum": 310000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -501,28 +1034,30 @@
                     "action": "equal",
                     "value": "critica"
                 }
-            ]
-        },
-        {
-            "_id": "143559e5-aa4e-4a38-af70-71d78bafd4a7",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Asignar a quien no es técnico (RN-04)",
-            "url": "{{baseurl}}/api/incidencias/3",
-            "method": "PUT",
-            "sortNum": 175000,
-            "created": "2026-12-03T21:17:46.078Z",
-            "modified": "2026-12-03T21:17:46.078Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"tecnico\": 3",
-                    "}"
+                    "{\"prioridad\":\"critica\"}"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "062f0bd6-da80-5e2e-a475-1d8ed1f8570f",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Asignar a quien no es técnico (400, RN-04)",
+            "url": "{{baseurl}}/api/incidencias/3",
+            "method": "PUT",
+            "sortNum": 320000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -536,28 +1071,30 @@
                     "action": "contains",
                     "value": "RN-04"
                 }
-            ]
-        },
-        {
-            "_id": "69045fd2-5796-4a07-92c4-63238f33ea63",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Técnico de otra empresa (RN-01)",
-            "url": "{{baseurl}}/api/incidencias/3",
-            "method": "PUT",
-            "sortNum": 190000,
-            "created": "2026-12-03T21:20:43.132Z",
-            "modified": "2026-12-03T21:20:43.132Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"tecnico\": 5",
-                    "}"
+                    "{\"tecnico\":3}"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "e3c07cd2-00f3-58db-ab95-1fbe770ad79e",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Técnico de otra empresa (400, RN-01)",
+            "url": "{{baseurl}}/api/incidencias/3",
+            "method": "PUT",
+            "sortNum": 330000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -571,28 +1108,30 @@
                     "action": "contains",
                     "value": "RN-01"
                 }
-            ]
-        },
-        {
-            "_id": "a5518d61-d661-4fb7-b190-98355bc4da25",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Resolver sin técnico (RN-06)",
-            "url": "{{baseurl}}/api/incidencias/6",
-            "method": "PUT",
-            "sortNum": 200000,
-            "created": "2026-12-03T21:21:29.806Z",
-            "modified": "2026-12-03T21:21:29.806Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"estado\": \"resuelta\"",
-                    "}"
+                    "{\"tecnico\":5}"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "514cf116-ac91-5b8c-a973-6867ab271b20",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Resolver sin técnico (400, RN-06)",
+            "url": "{{baseurl}}/api/incidencias/13",
+            "method": "PUT",
+            "sortNum": 340000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -606,26 +1145,30 @@
                     "action": "contains",
                     "value": "RN-06"
                 }
-            ]
-        },
-        {
-            "_id": "592e4219-2887-469c-bf70-b9b1b1a859ec",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Sin campos a modificar (400)",
-            "url": "{{baseurl}}/api/incidencias/3",
-            "method": "PUT",
-            "sortNum": 210000,
-            "created": "2026-12-03T21:22:25.927Z",
-            "modified": "2026-12-03T21:22:25.927Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{}"
+                    "{\"estado\":\"resuelta\"}"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "df63b46d-55a9-583e-b136-7bf375ec58aa",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Sin campos a modificar (400)",
+            "url": "{{baseurl}}/api/incidencias/1",
+            "method": "PUT",
+            "sortNum": 350000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
@@ -639,53 +1182,217 @@
                     "action": "contains",
                     "value": "al menos un campo"
                 }
-            ]
-        },
-        {
-            "_id": "ecae617a-e93c-455d-9bbc-e841d38be61b",
-            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Incidencia inexistente (404)",
-            "url": "{{baseurl}}/api/incidencias/999",
-            "method": "PUT",
-            "sortNum": 220000,
-            "created": "2026-12-03T21:23:11.817Z",
-            "modified": "2026-12-03T21:23:11.817Z",
-            "headers": [],
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
             "body": {
                 "type": "json",
                 "raw": [
-                    "{",
-                    "  \"prioridad\": \"alta\"",
-                    "}"
+                    "{}"
                 ],
                 "form": []
-            },
+            }
+        },
+        {
+            "_id": "f8a926f7-fb25-5023-a9ed-6391f0dbc3f2",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Modificar incidencia inexistente (404)",
+            "url": "{{baseurl}}/api/incidencias/999",
+            "method": "PUT",
+            "sortNum": 360000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
             "tests": [
                 {
                     "type": "res-code",
                     "custom": "",
                     "action": "equal",
                     "value": "404"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"prioridad\":\"alta\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "23585dde-dce9-5489-bdb7-23914a4c2e64",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Administrador de otra empresa (404, RN-01)",
+            "url": "{{baseurl}}/api/incidencias/1",
+            "method": "PUT",
+            "sortNum": 370000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenOtra}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"prioridad\":\"baja\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "70c797c8-0880-5afe-be87-02ee7b6bf360",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Incidencias de un usuario: las suyas",
+            "url": "{{baseurl}}/api/usuarios/3/incidencias",
+            "method": "GET",
+            "sortNum": 380000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
                 },
                 {
                     "type": "json-query",
-                    "custom": "json.error",
-                    "action": "contains",
-                    "value": "no encontrada"
+                    "custom": "json",
+                    "action": "istype",
+                    "value": "array"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
         },
         {
-            "_id": "218898d9-7329-4e2c-a5ae-fbde96284262",
+            "_id": "4a77c118-e50e-5636-a4b3-28d70a3b394d",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "OK - Eliminar incidencia (12)",
-            "url": "{{baseurl}}/api/incidencias/12",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Pedir las incidencias de otro usuario (403)",
+            "url": "{{baseurl}}/api/usuarios/2/incidencias",
+            "method": "GET",
+            "sortNum": 390000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "a9ee7ee9-aa3d-571e-8e85-56572a319574",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Administrador pide las de un trabajador",
+            "url": "{{baseurl}}/api/usuarios/3/incidencias",
+            "method": "GET",
+            "sortNum": 400000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            }
+        },
+        {
+            "_id": "89923250-89f7-525b-a858-786f376a1bfc",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Borrar siendo trabajador (403)",
+            "url": "{{baseurl}}/api/incidencias/13",
             "method": "DELETE",
-            "sortNum": 230000,
-            "created": "2026-12-03T21:24:26.067Z",
-            "modified": "2026-12-03T21:24:26.068Z",
+            "sortNum": 410000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "6ac55911-a236-512f-837d-9ef9cd9a3fa6",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Borrar siendo técnico (403)",
+            "url": "{{baseurl}}/api/incidencias/13",
+            "method": "DELETE",
+            "sortNum": 420000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenTecnico}}"
+            }
+        },
+        {
+            "_id": "d6ffd3ba-82bb-5eec-90b4-39c1b521c691",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "OK - Borrar siendo administrador",
+            "url": "{{baseurl}}/api/incidencias/13",
+            "method": "DELETE",
+            "sortNum": 430000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
             "tests": [
                 {
@@ -700,18 +1407,22 @@
                     "action": "contains",
                     "value": "eliminada"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            }
         },
         {
-            "_id": "685f1beb-1637-4377-afc2-4e9ae5352f17",
+            "_id": "a76285e7-fe22-54c2-87f7-98db86a3eba2",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
             "name": "OK - La incidencia borrada ya no existe",
-            "url": "{{baseurl}}/api/incidencias/12",
+            "url": "{{baseurl}}/api/incidencias/13",
             "method": "GET",
-            "sortNum": 250000,
-            "created": "2026-12-03T21:25:15.462Z",
-            "modified": "2026-12-03T21:25:15.462Z",
+            "sortNum": 440000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
             "tests": [
                 {
@@ -720,18 +1431,22 @@
                     "action": "equal",
                     "value": "404"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            }
         },
         {
-            "_id": "403d8508-631b-46fd-a954-e53adc3e6961",
+            "_id": "e5568ed2-856c-5bde-a117-7f37162a9f8d",
             "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
-            "containerId": "8b28aabb-7bd3-4253-a1d6-840bbf06909b",
-            "name": "ERROR - Eliminar inexistente (404)",
+            "containerId": "29d33f18-2187-5929-83d3-805b5d6f27c6",
+            "name": "ERROR - Borrar inexistente (404)",
             "url": "{{baseurl}}/api/incidencias/999",
             "method": "DELETE",
-            "sortNum": 260000,
-            "created": "2026-12-03T21:26:12.051Z",
-            "modified": "2026-12-03T21:26:12.051Z",
+            "sortNum": 450000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
             "headers": [],
             "tests": [
                 {
@@ -739,15 +1454,589 @@
                     "custom": "",
                     "action": "equal",
                     "value": "404"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            }
+        },
+        {
+            "_id": "c2daafb1-a897-5374-aac3-b51d2371359f",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "OK - Listar tipos de la empresa",
+            "url": "{{baseurl}}/api/tipos-incidencia",
+            "method": "GET",
+            "sortNum": 460000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json",
+                    "action": "istype",
+                    "value": "array"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "c467f932-34e6-5767-8ef6-ef23fc35ac58",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "ERROR - Crear tipo siendo trabajador (403)",
+            "url": "{{baseurl}}/api/tipos-incidencia",
+            "method": "POST",
+            "sortNum": 470000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"nombre\":\"Licencias\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "dfd40970-9c2a-58ac-b196-050d1e546a33",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "OK - Crear tipo siendo administrador",
+            "url": "{{baseurl}}/api/tipos-incidencia",
+            "method": "POST",
+            "sortNum": 480000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.nombre",
+                    "action": "equal",
+                    "value": "Licencias"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"nombre\":\"Licencias\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "aad4fe0f-b60f-57df-90d0-6343b607a235",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "ERROR - Tipo duplicado (409)",
+            "url": "{{baseurl}}/api/tipos-incidencia",
+            "method": "POST",
+            "sortNum": 490000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"nombre\":\"licencias\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "04c376f8-a3d5-5dc0-a3fc-d686f2f0ac33",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "ERROR - Tipo sin nombre (400)",
+            "url": "{{baseurl}}/api/tipos-incidencia",
+            "method": "POST",
+            "sortNum": 500000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "3288f856-7b87-5ad5-9fe7-884fc550e098",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "OK - Renombrar tipo",
+            "url": "{{baseurl}}/api/tipos-incidencia/11",
+            "method": "PUT",
+            "sortNum": 510000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.nombre",
+                    "action": "equal",
+                    "value": "Licencias de software"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"nombre\":\"Licencias de software\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "f75b2c8d-82a4-5ad7-8c18-7abcfa2e0c6d",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "ERROR - Tipo de otra empresa (404, RN-01)",
+            "url": "{{baseurl}}/api/tipos-incidencia/3",
+            "method": "PUT",
+            "sortNum": 520000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"nombre\":\"Hack\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "8066eedc-79a3-552f-9126-7dfb2635f8d5",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "ERROR - Borrar tipo con incidencias (409)",
+            "url": "{{baseurl}}/api/tipos-incidencia/1",
+            "method": "DELETE",
+            "sortNum": 530000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "409"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            }
+        },
+        {
+            "_id": "56667ce0-e9ea-5892-925f-c9a006a71ed2",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "fe3c7477-3287-57d6-b239-bb2cf8490245",
+            "name": "OK - Borrar tipo sin uso",
+            "url": "{{baseurl}}/api/tipos-incidencia/11",
+            "method": "DELETE",
+            "sortNum": 540000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            }
+        },
+        {
+            "_id": "12ab1907-0bf2-562c-a61e-6df22194cbef",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "OK - Listar comentarios de una incidencia (con nombre del autor)",
+            "url": "{{baseurl}}/api/incidencias/1/comentarios",
+            "method": "GET",
+            "sortNum": 550000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json",
+                    "action": "istype",
+                    "value": "array"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.0.autor_nombre",
+                    "action": "equal",
+                    "value": "Carlos Ruiz Ortega"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "6f695617-c0e2-5a83-9b85-4400b8b324d2",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "ERROR - Comentarios sin sesión (401)",
+            "url": "{{baseurl}}/api/incidencias/1/comentarios",
+            "method": "GET",
+            "sortNum": 560000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "401"
+                }
+            ]
+        },
+        {
+            "_id": "93cf8ed8-0013-5ba4-a6c2-8acc3c055946",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "OK - Comentar siendo trabajador",
+            "url": "{{baseurl}}/api/incidencias/1/comentarios",
+            "method": "POST",
+            "sortNum": 570000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "201"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.autor",
+                    "action": "equal",
+                    "value": "3"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"texto\":\"Gracias, avisadme cuando llegue el kit.\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "0baedf7f-861e-575c-a2d4-8eb2f22e36ae",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "ERROR - Comentario vacío (400)",
+            "url": "{{baseurl}}/api/incidencias/1/comentarios",
+            "method": "POST",
+            "sortNum": 580000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "400"
                 },
                 {
                     "type": "json-query",
                     "custom": "json.error",
                     "action": "contains",
-                    "value": "no encontrada"
+                    "value": "texto"
                 }
-            ]
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"texto\":\"  \"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "fbdec979-177a-5a54-b9e0-5fb9d4606d3c",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "ERROR - Comentar en incidencia de otra empresa (404)",
+            "url": "{{baseurl}}/api/incidencias/1/comentarios",
+            "method": "POST",
+            "sortNum": 590000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "404"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenOtra}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"texto\":\"Hola\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "4d4327fb-1131-553a-a134-277c94acf060",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "ERROR - Editar comentario ajeno (403)",
+            "url": "{{baseurl}}/api/comentarios/1",
+            "method": "PUT",
+            "sortNum": 600000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"texto\":\"Editado\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "3c967337-4a8a-5063-bc08-502fe76d0499",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "OK - Editar comentario propio",
+            "url": "{{baseurl}}/api/comentarios/2",
+            "method": "PUT",
+            "sortNum": 610000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                },
+                {
+                    "type": "json-query",
+                    "custom": "json.texto",
+                    "action": "equal",
+                    "value": "Editado"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            },
+            "body": {
+                "type": "json",
+                "raw": [
+                    "{\"texto\":\"Editado\"}"
+                ],
+                "form": []
+            }
+        },
+        {
+            "_id": "92c7e2b6-59ac-53ca-90f6-e0190bfc1552",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "OK - Borrar comentario propio",
+            "url": "{{baseurl}}/api/comentarios/2",
+            "method": "DELETE",
+            "sortNum": 620000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "6438737e-2245-5101-9050-0a006484c861",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "ERROR - Trabajador borra comentario ajeno (403)",
+            "url": "{{baseurl}}/api/comentarios/3",
+            "method": "DELETE",
+            "sortNum": 630000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "403"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{token}}"
+            }
+        },
+        {
+            "_id": "e74ab878-7bc6-5787-a4ec-9fa0cc1e8566",
+            "colId": "b919b8b9-f747-4cb0-b9fb-7d4452697e9e",
+            "containerId": "e8b452ab-a6d9-56b2-ab78-f3270ce975ca",
+            "name": "OK - Administrador borra cualquier comentario",
+            "url": "{{baseurl}}/api/comentarios/3",
+            "method": "DELETE",
+            "sortNum": 640000,
+            "created": "2026-12-21T10:00:00.000Z",
+            "modified": "2026-12-21T10:00:00.000Z",
+            "headers": [],
+            "tests": [
+                {
+                    "type": "res-code",
+                    "custom": "",
+                    "action": "equal",
+                    "value": "200"
+                }
+            ],
+            "auth": {
+                "type": "bearer",
+                "bearer": "{{tokenAdmin}}"
+            }
         }
-    ],
-    "ref": "a0quBImBcPhCIFqtiq4jnHegBJq0eDLj9_gaL7Bso12gfF5NjDkmaauAM4F_wlecYdUdcu-zBAB9Z5spVuCMUQ"
+    ]
 }
